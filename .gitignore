@@ -1,0 +1,14 @@
+.venv/
+.cache/
+.local/
+__pycache__/
+*.pyc
+*.joblib
+models/
+data/*.sqlite3*
+history/
+*.zip
+node_modules/
+frontend/dist/
+.ruff_cache/
+.env
