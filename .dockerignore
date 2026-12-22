@@ -1,7 +1,7 @@
 *
 !backend/
 !backend/*.py
-!requirements.txt
+!backend/requirements.txt
 !data/
 !data/california.csv
 !data/cities.json

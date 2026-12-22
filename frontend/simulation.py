@@ -1,6 +1,6 @@
 import api
 import streamlit as st
-from display import add_profiles, download, money, signed
+from display import FRONTEND, add_profiles, download, money, signed
 
 LABELS = {
     "income": "Revenu médian ($)",
@@ -62,7 +62,7 @@ def simulate(item, limits):
         with st.container(horizontal=True):
             add = st.button("Ajouter au comparateur", type="primary")
             if add and add_profiles([item, result]):
-                st.switch_page("compare.py")
+                st.switch_page(FRONTEND / "compare.py")
             report = api.study_data(
                 [item, result], f"Simulation du district {item['district_id']}", ""
             )

@@ -2,7 +2,7 @@ import api
 import charts
 import pandas as pd
 import streamlit as st
-from display import add_profiles, comparison, money, number, years
+from display import FRONTEND, add_profiles, comparison, money, number, years
 from simulation import LABELS
 
 FEATURES = {
@@ -34,11 +34,11 @@ def similar(item):
         if st.button("Ouvrir la fiche", icon=":material/map:", key="open_similar"):
             st.session_state.district = selected
             st.session_state.radius = item["radius"]
-            st.switch_page("territories.py")
+            st.switch_page(FRONTEND / "territories.py")
         if st.button("Comparer les quatre profils", type="primary") and add_profiles(
             entries
         ):
-            st.switch_page("compare.py")
+            st.switch_page(FRONTEND / "compare.py")
 
 
 def reliability(item):

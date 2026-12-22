@@ -2,7 +2,6 @@ from functools import lru_cache
 
 import numpy as np
 import pandas as pd
-import shap
 from fastapi import HTTPException
 from sklearn.neighbors import NearestNeighbors
 from sklearn.preprocessing import RobustScaler
@@ -47,6 +46,8 @@ def model_input(item):
 
 @lru_cache(maxsize=1)
 def explainer(fold):
+    import shap
+
     return shap.TreeExplainer(
         load_model(fold), feature_perturbation="tree_path_dependent"
     )

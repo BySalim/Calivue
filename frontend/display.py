@@ -5,7 +5,15 @@ import api
 import pandas as pd
 import streamlit as st
 
-PUBLIC = Path(__file__).resolve().parent / "public"
+FRONTEND = Path(__file__).resolve().parent
+PUBLIC = FRONTEND / "public"
+
+
+def session_notice():
+    if "cloud" in st.session_state:
+        st.caption(
+            "Les dossiers sont temporaires. Téléchargez vos résultats avant de fermer ou d’actualiser la page."
+        )
 
 
 def number(value):
@@ -64,9 +72,10 @@ def add_profiles(items):
 
 def download(study, extension, key):
     filename = f"calivue-{study.get('id', 'selection')}.{extension}"
+    session = st.session_state.get("cloud")
     st.download_button(
         "Exporter en PDF" if extension == "pdf" else "Exporter en CSV",
-        data=lambda: BytesIO(api.export(study, extension)),
+        data=lambda: BytesIO(api.export(session, study, extension)),
         file_name=filename,
         mime="application/pdf" if extension == "pdf" else "text/csv",
         key=key,

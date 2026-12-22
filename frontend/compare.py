@@ -1,7 +1,7 @@
 import api
 import streamlit as st
 from diagnostics import diagnostics
-from display import comparison, download, name
+from display import FRONTEND, comparison, download, name, session_notice
 
 state = st.session_state
 if "districts" in st.query_params and not state.entries:
@@ -19,11 +19,17 @@ if not entries:
     st.info(
         "Aucun profil sélectionné. Vous pouvez comparer jusqu’à quatre districts ou simulations."
     )
-    st.page_link("territories.py", label="Choisir un district", icon=":material/map:")
+    st.page_link(
+        FRONTEND / "territories.py", label="Choisir un district", icon=":material/map:"
+    )
 else:
     st.caption("Montants en dollars de 1990.")
     with st.container(horizontal=True, vertical_alignment="center"):
-        st.page_link("territories.py", label="Retour à la carte", icon=":material/map:")
+        st.page_link(
+            FRONTEND / "territories.py",
+            label="Retour à la carte",
+            icon=":material/map:",
+        )
         index = st.selectbox(
             "Profil à retirer",
             range(len(entries)),
@@ -45,6 +51,7 @@ else:
         limits = api.area(state.district, state.radius)["limits"]
         diagnostics(entries[selected], limits)
     st.subheader("Nouveau dossier")
+    session_notice()
     title = st.text_input("Nom du dossier", max_chars=100)
     notes = st.text_area("Notes", max_chars=1500)
     study = api.study_data(entries, title.strip() or "Comparaison de districts", notes)
@@ -58,6 +65,6 @@ else:
             saved = api.request("POST", "/studies", json=study).json()
             state.study_id = saved["id"]
             state.entries = []
-            st.switch_page("studies.py")
+            st.switch_page(FRONTEND / "studies.py")
         download(study, "pdf", "compare_pdf")
         download(study, "csv", "compare_csv")

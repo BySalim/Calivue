@@ -2,7 +2,15 @@ import api
 import streamlit as st
 from cartography import picker
 from diagnostics import diagnostics
-from display import add_profiles, download, money, number, signed
+from display import (
+    FRONTEND,
+    add_profiles,
+    download,
+    money,
+    number,
+    session_notice,
+    signed,
+)
 from simulation import profile_inputs
 
 state = st.session_state
@@ -68,6 +76,7 @@ def coordinates(expanded):
 
 @st.dialog("Enregistrer l’estimation")
 def save_estimate(item):
+    session_notice()
     with st.form("save_profile"):
         title = st.text_input(
             "Nom du dossier", value=f"Estimation près de {item['city']}", max_chars=100
@@ -85,7 +94,7 @@ def save_estimate(item):
             except api.ApiError as error:
                 st.error(str(error))
                 return
-            st.switch_page("studies.py")
+            st.switch_page(FRONTEND / "studies.py")
 
 
 def results(item):
@@ -114,7 +123,7 @@ def results(item):
         st.caption(f"District de référence n° {item['reference_id']}")
     with st.container(horizontal=True):
         if st.button("Ajouter au comparateur", type="primary") and add_profiles([item]):
-            st.switch_page("compare.py")
+            st.switch_page(FRONTEND / "compare.py")
         if st.button("Enregistrer l’estimation", icon=":material/folder_open:"):
             save_estimate(item)
         report = api.study_data([item], f"Estimation près de {item['city']}", "")

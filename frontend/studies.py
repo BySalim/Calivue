@@ -3,7 +3,7 @@ from datetime import datetime
 import api
 import streamlit as st
 from diagnostics import diagnostics
-from display import comparison, download, name
+from display import FRONTEND, comparison, download, name, session_notice
 
 state = st.session_state
 
@@ -23,11 +23,14 @@ def confirm_delete(study):
 
 def list_studies():
     st.title("Dossiers")
+    session_notice()
     studies = api.request("GET", "/studies").json()
     if not studies:
         st.info("Aucun dossier enregistré.")
         st.page_link(
-            "compare.py", label="Aller au comparateur", icon=":material/view_column:"
+            FRONTEND / "compare.py",
+            label="Aller au comparateur",
+            icon=":material/view_column:",
         )
         return
     query = st.text_input(
@@ -63,6 +66,7 @@ def details():
     study = api.request("GET", path).json()
     entries = study["entries"]
     st.title(study["title"])
+    session_notice()
     if study["notes"]:
         st.text(study["notes"])
     with st.container(horizontal=True):
@@ -87,10 +91,10 @@ def details():
         if st.button(label, icon=":material/map:"):
             if entry["district_id"] is None:
                 state.load_profile = entry
-                st.switch_page("estimate.py")
+                st.switch_page(FRONTEND / "estimate.py")
             state.district = entry["district_id"]
             state.radius = entry["radius"]
-            st.switch_page("territories.py")
+            st.switch_page(FRONTEND / "territories.py")
     if "reliability" in entry:
         diagnostics(entry, api.area(state.district, state.radius)["limits"])
     editor = st.expander("Modifier le nom ou les notes", icon=":material/edit:")

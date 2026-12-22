@@ -3,7 +3,7 @@ import pandas as pd
 import streamlit as st
 from cartography import show_map
 from diagnostics import diagnostics
-from display import add_profiles, download, money, number, observed, years
+from display import FRONTEND, add_profiles, download, money, number, observed, years
 from filters import criteria, search_results
 from simulation import LABELS, simulate
 
@@ -187,7 +187,7 @@ def district_table(rows, label):
         ):
             added = add_profiles([api.estimate(i, state.radius) for i in ids])
             if added:
-                st.switch_page("compare.py")
+                st.switch_page(FRONTEND / "compare.py")
         st.download_button(
             "Exporter les résultats" if state.statewide else "Exporter le secteur",
             display.to_csv(index=False).encode("utf-8-sig"),
@@ -205,7 +205,7 @@ title.title("Analyse territoriale")
 title.caption("Valeur médiane des logements en Californie, en dollars de 1990.")
 if state.entries:
     compare.page_link(
-        "compare.py",
+        FRONTEND / "compare.py",
         label=f"Comparateur ({len(state.entries)})",
         icon=":material/view_column:",
     )

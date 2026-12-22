@@ -42,7 +42,8 @@ def train():
 
 
 def reference_data():
-    if not REFERENCE.exists():
+    files = [MODELS / f"forest-{fold}.joblib" for fold in range(1, FOLDS + 1)]
+    if not REFERENCE.exists() or not all(path.exists() for path in files):
         train()
     return pd.read_csv(REFERENCE, index_col="id")
 

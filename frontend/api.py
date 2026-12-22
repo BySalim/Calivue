@@ -12,13 +12,20 @@ class ApiError(Exception):
 
 
 def request(method, path, **options):
+    return send(st.session_state.get("cloud"), method, path, **options)
+
+
+def send(session, method, path, **options):
     try:
-        response = requests.request(method, URL + path, timeout=(5, 60), **options)
+        if session is not None:
+            response = session.request(method, path, **options)
+        else:
+            response = requests.request(method, URL + path, timeout=(5, 60), **options)
     except requests.RequestException as error:
         raise ApiError(
             "Impossible de joindre le serveur. Réessayez dans un instant."
         ) from error
-    if not response.ok:
+    if response.status_code >= 400:
         if response.status_code >= 500:
             raise ApiError(
                 "Le serveur n’a pas pu traiter la demande. Réessayez dans un instant."
@@ -79,7 +86,9 @@ def study_data(entries, title, notes):
     return {"title": title.strip(), "notes": notes.strip(), "entries": selections}
 
 
-def export(study, extension):
+def export(session, study, extension):
     if "id" in study:
-        return request("GET", f"/studies/{study['id']}/export/{extension}").content
-    return request("POST", f"/studies/export/{extension}", json=study).content
+        return send(
+            session, "GET", f"/studies/{study['id']}/export/{extension}"
+        ).content
+    return send(session, "POST", f"/studies/export/{extension}", json=study).content

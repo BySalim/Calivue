@@ -3,7 +3,7 @@ import charts
 import pandas as pd
 import streamlit as st
 from cartography import heatmap
-from display import money, number, years
+from display import FRONTEND, money, number, years
 from filters import active_filters, filtered_rows
 
 state = st.session_state
@@ -22,7 +22,9 @@ with st.container(horizontal=True, vertical_alignment="center"):
         selection_mode="single",
         label_visibility="collapsed",
     )
-    st.page_link("territories.py", label="Changer de secteur", icon=":material/map:")
+    st.page_link(
+        FRONTEND / "territories.py", label="Changer de secteur", icon=":material/map:"
+    )
 statewide = scope == "Toute la Californie"
 rows = api.california() if statewide else pd.DataFrame(area["districts"])
 label = state.get("price_filter", "Tous les districts")
