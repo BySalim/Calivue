@@ -1,0 +1,21 @@
+[server]
+headless = true
+port = 8501
+maxUploadSize = 5
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#006a55"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f2f7f5"
+textColor = "#183336"
+borderColor = "#d6e3df"
+baseRadius = "0.65rem"
+showWidgetBorder = true
