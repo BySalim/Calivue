@@ -12,15 +12,21 @@ MAX_BYTES = 5_000_000
 
 def predict_csv(content, market):
     if len(content) > MAX_BYTES:
-        raise ValueError("La taille du fichier dépasse 5 Mo.")
+        raise ValueError(
+            "Le fichier dépasse 5 Mo. Répartissez les districts dans plusieurs fichiers."
+        )
     try:
         rows = pd.read_csv(BytesIO(content), encoding="utf-8-sig", dtype=float)
     except (ValueError, pd.errors.ParserError):
-        raise ValueError("Utilisez un CSV numérique en UTF-8, séparé par des virgules.")
+        raise ValueError(
+            "Fichier illisible. Vérifiez l’encodage UTF-8, les virgules entre les colonnes et le point décimal."
+        )
 
     supplied = set(rows.columns) - {"MedHouseVal"}
     if supplied != set(COLUMNS) or not isinstance(rows.index, pd.RangeIndex):
-        raise ValueError("Reprenez les huit colonnes du modèle CSV.")
+        raise ValueError(
+            "Les colonnes ne correspondent pas au modèle. Reprenez les huit en-têtes du fichier fourni. Seule la colonne MedHouseVal peut être ajoutée."
+        )
     if not 1 <= len(rows) <= len(market.districts):
         raise ValueError("Le fichier doit contenir entre 1 et 20 640 districts.")
 
@@ -38,7 +44,7 @@ def predict_csv(content, market):
         )
     if invalid.any():
         raise ValueError(
-            f"Ligne {invalid.idxmax() + 2} incorrecte. Vérifiez les unités et les valeurs."
+            f"Vérifiez les valeurs et les unités de la ligne {invalid.idxmax() + 2}."
         )
 
     tree = BallTree(market.coordinates, metric="haversine")

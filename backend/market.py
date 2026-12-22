@@ -50,7 +50,7 @@ class Market:
 
     def area(self, number, radius):
         if number not in self.districts.index:
-            raise HTTPException(404, "Ce numéro de district est introuvable.")
+            raise HTTPException(404, "District introuvable. Vérifiez son numéro.")
         center = self.districts.loc[number]
         distances = self.distances(center.latitude, center.longitude)
         area = self.districts.loc[distances <= radius].copy()
@@ -61,7 +61,10 @@ class Market:
         for name, value in profile.model_dump().items():
             minimum, maximum = self.limits[name]
             if not minimum <= value <= maximum:
-                raise HTTPException(422, "Une valeur sort des limites du recensement.")
+                raise HTTPException(
+                    422,
+                    "Une valeur dépasse les limites observées en 1990. Vérifiez les caractéristiques du district.",
+                )
 
     def new_location(self, location, radius):
         lat, lon = location.latitude, location.longitude

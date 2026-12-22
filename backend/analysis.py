@@ -74,14 +74,15 @@ def curve(item, fold, limits, request):
         maximum = min(maximum, item["profile"]["rooms"])
     if not minimum <= low < high <= maximum:
         raise HTTPException(
-            422, "Vérifiez les bornes et le nombre de pièces et de chambres."
+            422,
+            "Vérifiez le minimum et le maximum. Le nombre de chambres ne peut pas dépasser le nombre de pièces.",
         )
 
     values = np.linspace(low, high, 41)
     if field in ("age", "population", "income"):
         if not low.is_integer() or not high.is_integer():
             raise HTTPException(
-                422, "Les bornes de cette variable doivent être entières."
+                422, "Saisissez des nombres entiers pour le minimum et le maximum."
             )
         values = values.round().astype(int)
 
